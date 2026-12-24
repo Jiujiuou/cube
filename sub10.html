@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sub-10 训练计划 · Pair Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17213a;--blue:#3459df;--line:#e6eaf2;--muted:#65728b;--soft:#edf2ff;scrollbar-gutter:stable}
+body{margin:0 auto 48px;background:#f6f8fc;color:var(--ink);width:min(1136px,93%);font:14px/1.55 Arial,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a,select,summary{cursor:pointer}
+button,a{border:none;background:none;padding:0;text-decoration:none;color:inherit}
+button:hover,a:hover,summary:hover{color:var(--blue)}
+:focus-visible{outline:3px solid #87acff;outline-offset:2px}
+[hidden]{display:none!important}
+.row,header,nav,.brand,.links,.task,.datebar,footer{display:flex;align-items:center;gap:12px}
+.between,header,footer{justify-content:space-between}
+header{min-height:78px}
+.brand{font:bold 22px Arial;letter-spacing:-1px}
+nav{gap:26px;font-weight:600;color:var(--muted)}
+nav button{padding:9px 2px;border-bottom:2px solid transparent}
+nav [aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+.hero{background:linear-gradient(113deg,#1936a0,#365ced 65%,#6488ff);color:white;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;padding:30px 4%}
+.hero svg{position:absolute;right:1%;top:50%;transform:translateY(-50%);height:117%;z-index:-1}
+.eyebrow{font:bold 11px Arial;letter-spacing:2px;color:#d1deff}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3vw,38px);letter-spacing:-1px;margin:6px 0 2px}
+h2{font-size:18px;letter-spacing:-.3px}
+h3{font-size:15px}
+.hero p{color:#e3ebff}
+.hero .row{margin-top:20px;gap:30px;font-size:13px}
+.hero b{font-size:22px;margin-right:5px}
+.box{background:white;border:1px solid var(--line);border-radius:19px;padding:22px 24px;box-shadow:0 3px 8px #20346a03;min-width:0}
+section,.columns{margin-top:18px}
+.columns{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start}
+.datebar{margin-bottom:15px;flex-wrap:wrap;gap:8px}
+.pill,.arrow,select{background:#f5f7fc;border:1px solid var(--line);border-radius:9px;padding:6px 11px;font-size:13px}
+.arrow{font:bold 19px Arial;line-height:20px}
+.arrow:disabled{opacity:.35;cursor:default}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+.week button{border:1px solid transparent;border-radius:12px;background:#f7f9fd;padding:8px 0;color:var(--muted);font-size:12px}
+.week button:hover{border-color:#b2c6ff}
+.week b{display:block;font-size:18px;color:var(--ink)}
+.week i{display:block;width:6px;height:6px;margin:3px auto;border-radius:50%;background:#d6ddeb}
+.week .done i{background:#12c694;box-shadow:0 0 0 2px #bcfce9}
+.week .some i{background:#ffb12d}
+.week [aria-pressed=true]{background:var(--blue);color:#e0eaff}
+.week [aria-pressed=true] b{color:white}
+.muted,small,footer{color:var(--muted);font-size:13px}
+.accent,.links a{color:var(--blue);font-size:13px;font-weight:600}
+.track{height:6px;background:#eef1f8;border-radius:10px;overflow:hidden;margin-top:14px}
+.track i{height:100%;display:block;background:var(--blue);border-radius:10px}
+.task{padding:18px 0;border-bottom:1px solid var(--line);gap:14px}
+.task label{display:flex;align-items:flex-start;gap:13px;flex:1;cursor:pointer}
+input[type=checkbox]{width:21px;height:21px;margin:1px 0;accent-color:var(--blue);flex:none;cursor:pointer}
+.task small{display:block;margin-top:5px}
+.task strong{font-size:15px}
+.task em{color:var(--muted);font:12px Arial;margin-left:9px;white-space:nowrap}
+.links{gap:7px;flex-wrap:wrap}
+.links a{background:var(--soft);padding:6px 10px;border-radius:8px;white-space:nowrap}
+.links a:hover,.primary:hover{background:#2545be;color:white}
+.primary{background:var(--blue);color:white;padding:11px 16px;border-radius:11px;font-weight:bold;width:100%}
+#tasks+.primary{margin-top:20px}
+.primary.complete{color:#027656;background:#e4faf1}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.fields label,.note{font-size:13px;color:#50617d}
+input:not([type=checkbox]),textarea{display:block;width:100%;padding:9px 12px;margin-top:5px;border:1px solid #dfe5ef;border-radius:9px;background:#fafbfe;color:var(--ink);font-size:16px}
+textarea{resize:vertical;font-size:14px;min-height:72px;margin-bottom:13px}
+#status{font-size:12px;color:#147d66}
+footer{margin-top:24px;flex-wrap:wrap}
+footer .row{flex-wrap:wrap}
+#road{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#road button{display:block;width:100%;text-align:left;border-top:1px solid var(--line);padding:13px 0;margin-top:10px}
+#road small{display:block;margin-top:4px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:13px}
+td,th{padding:11px 12px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
+td:last-child{white-space:normal;min-width:150px;overflow-wrap:anywhere}
+dialog{border:0;border-radius:20px;padding:24px;width:min(430px,94%);color:inherit}
+dialog::backdrop{background:#11204866}
+dialog p,dialog input{margin:14px 0}
+#warning{background:#fff1dd;padding:12px;border-radius:12px}
+@media(max-width:900px){
+.columns,#road{grid-template-columns:1fr}
+.hero svg{right:-8%;height:94%}
+.hero p{max-width:56%}
+}
+@media(max-width:640px){
+header{min-height:65px}.brand{font-size:18px;gap:6px}nav{gap:14px;font-size:13px}
+header>a:last-child{display:none}
+.hero{padding:21px 17px;border-radius:18px}.hero svg{height:155px;right:-49px;top:39%}
+.hero .row{gap:14px;margin-top:17px;font-size:12px}.hero b{font-size:17px}
+.hero p{font-size:12px;max-width:57%}
+.box{padding:16px}.week{gap:4px}.week button{font-size:11px}.week b{font-size:16px}
+.datebar{gap:5px}.datebar .muted{width:100%;order:3}
+section,.columns{margin-top:12px}.columns{gap:12px}
+.task{display:block;padding:14px 0}.task .links{margin:8px 0 0 34px}
+h2{font-size:16px}.links a{font-size:12px}
+}
+@media(max-width:390px){.hero svg{height:121px;right:-49px}.hero .row{gap:8px}.hero b{margin-right:2px}.hero p{max-width:66%}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26"><rect width="12" height="12" rx="3" fill="#3557df"/><rect x="14" width="12" height="12" rx="3" fill="#ffb941"/><rect y="14" width="12" height="12" rx="3" fill="#8daaff"/><rect x="14" y="14" width="12" height="12" rx="3" fill="#3557df"/></svg>Pair Lab</a>
+<nav><button id="daily">每日训练</button><button id="progress">学习进度</button></nav>
+<a class="accent" href="resources.html" target="_blank" rel="noopener">魔方工具箱 ↗</a>
+</header>
+<div id="warning" role="alert" hidden></div>
+<div class="hero">
+<svg viewBox="0 0 410 260" aria-hidden="true">
+<defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="white" opacity=".25"/></pattern>
+<filter id="blur"><feGaussianBlur stdDeviation="8"/></filter></defs>
+<path fill="url(#dots)" d="M55 0h355v260H55z"/>
+<ellipse cx="208" cy="222" rx="88" ry="11" fill="#142c9b" opacity=".55" filter="url(#blur)"/>
+<ellipse cx="206" cy="136" rx="187" ry="52" transform="rotate(-19 206 136)" stroke="#c5dbff" stroke-dasharray="5 6" fill="none" opacity=".65"/>
+<g id="cube" transform="rotate(10 204 126)" stroke="#142d83" stroke-width="3.4" stroke-linejoin="round"></g>
+<path d="M85 61h22M96 50v22M313 178h15M320 171v14" stroke="white" stroke-width="3"/><circle cx="349" cy="58" r="6" fill="#ffd457"/><circle cx="66" cy="212" r="4" fill="#91f2da"/>
+</svg>
+<div class="eyebrow">CFOP &nbsp; / &nbsp; 12 WEEK PLAN</div>
+<h1>Sub-10 训练计划</h1>
+<p id="focus"></p>
+<div class="row" id="stats"></div>
+</div>
+<div id="dayView">
+<section class="box" style="padding-block:16px">
+<div class="datebar">
+<button class="arrow" id="prev" aria-label="上一周">‹</button>
+<select id="week" aria-label="选择训练周"></select>
+<button class="arrow" id="next" aria-label="下一周">›</button>
+<span id="range" class="muted"></span>
+<button id="today" class="accent" style="margin-left:auto">回到今天</button>
+</div>
+<div id="days" class="week"></div>
+</section>
+<div class="columns">
+<div class="box">
+<div class="row between"><h2 id="dayTitle"></h2><span id="minutes" class="accent"></span></div>
+<div class="track"><i id="fill"></i></div>
+<div id="tasks"></div>
+<button id="check" class="primary"></button>
+</div>
+<form id="scores" class="box">
+<div class="row between"><h2>训练记录</h2><span id="status" role="status"></span></div>
+<div id="fields" class="fields"></div>
+<label class="note">复盘笔记<textarea id="note" maxlength="1500" placeholder="哪一步停了？下次准备怎么练？"></textarea></label>
+<button class="primary">保存记录</button>
+</form>
+</div>
+</div>
+<div id="overview" hidden>
+<section class="box">
+<div class="row between"><h2>训练完成度</h2><b id="percent" class="accent"></b></div>
+<div class="track"><i id="totalFill"></i></div>
+<p id="mastery" style="margin-top:14px"></p>
+<p class="muted">每周 6 天训练、1 天休息。完成当天全部任务记为一次打卡，休息日不计入 72 天。</p>
+</section>
+<section id="road"></section>
+<section class="box"><h2>Ao100 趋势 · 秒</h2><div id="chart"></div></section>
+<section class="box"><div class="row between"><h2>训练历史</h2><small>点击日期查看或修改</small></div><div class="scroll" id="history"></div></section>
+</div>
+<footer><div>记录保存在当前浏览器 · <a href="resources.html" target="_blank" rel="noopener">魔方工具箱 ↗</a></div>
+<div class="row"><button id="settings">计划日期</button><button id="backup">导出备份</button><button id="restore">导入备份</button><input type="file" accept=".json" id="file" hidden></div></footer>
+<dialog id="config"><h2>计划开始日期</h2><p>从所选日期开始连续 12 周。调整日期会将已有记录随训练日整体平移。</p><input type="date" aria-label="计划开始日期" id="start"><div class="row"><button class="pill" id="cancel">取消</button><button class="primary" style="flex:1" id="apply">确认日期</button></div></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+function face(matrix,colors){
+ let pieces=''
+ for(let i=0;i<9;i++) pieces+='<rect x="'+i%3*34+'" y="'+Math.floor(i/3)*34+'" width="34" height="34" rx="5" fill="#'+colors[i]+'"/>'
+ $('cube').innerHTML+='<g transform="matrix('+matrix+')">'+pieces+'</g>'
+}
+face('.88 .44 -.88 .44 205 28',['fff','fff','ffc747','fff','fff','fff','fff','fff','fff'])
+face('.88 .44 0 1 115.24 72.88',['ff9d41','ff9d41','fff','ff8851','ff8851','ff8851','ff774b','ff774b','ff774b'])
+face('.88 -.44 0 1 205 117.76',['66dcca','568bff','568bff','4779fb','4779fb','4779fb','3765eb','3765eb','3765eb'])
+const weeks=[
+['闭眼十字与左前槽','4～5 步十字，先想好握法，再闭眼执行。','把三个基态从右前槽迁移到左前槽，最后慢拧 5 分钟。','列出缺失的 PLL，每次学 1 条并复习昨天的手法。'],
+['减少换手与右后槽','练 5～6 步十字，对比两种起手，试用 D、D′、D2。','练右后槽直接入槽，再混练两个前槽。','补齐剩余 PLL，加随机 U 层调整做识别。'],
+['复杂十字与左后槽','练 6～7 步十字，记录哪一步迫使你重新握持。','练左后槽三个基态，和右后槽交替出题。','找出最慢的 3 条 PLL，逐一试换起手或指法。'],
+['四槽随机与限时观察','观察限时 15 秒，规划四条棱，闭眼检查成功率。','随机四槽和顶层偏移，标记需要转体才会做的情况。','混练 PLL，按形状分组开始补 OLL。'],
+['标态识别与首对追踪','减少换手，执行十字时跟踪一个白角。','把 41 个标态分为熟练、犹豫、不会，先练犹豫题。','每天补 1～2 条 OLL，复习第 1、3、6 天前的公式。'],
+['角块与棱块错槽','观察时锁定第一组角块，预测落点后验证。','分别练角块错槽和棱块错槽，取出后说出对应标态。','混练相似 OLL，先识别再执行。'],
+['十字接首对与空槽','放宽观察时间，预测首对角棱的位置，连续执行。','利用空槽取出角棱并配对，检查已完成的槽。','复习薄弱 OLL，随机顶层偏移检验识别。'],
+['慢拧与连续配对','逐渐缩短观察时间，减少十字到首对的停顿。','四槽慢拧，完成一组时跟踪下一颗白角。','混练 OLL、PLL，记录识别慢或换手多的情况。'],
+['消除组间停顿','先规划十字和首对，复盘起手握法。','每秒约 2～3 步连续完成四组，记录转体和停顿。','随机顶层偏移，练 PLL 双面识别。'],
+['十字无停顿接首对','尝试在 15 秒内预测首对，失败后放宽时间重做。','执行当前角棱时追踪下一对，减少重复转体。','重练最容易卡住的顶层手法。'],
+['顶层识别与衔接','规划十字和首对，仅在顺手时尝试 XCross。','练最后一对接 OLL，观察顶层棱块方向。','从两个相邻侧面判断 PLL，连练 OLL 到 PLL。'],
+['综合测试与复盘','随机打乱，统计完整规划和闭眼成功率。','用真实复原找最慢的一对，重做并比较解法。','抽测 OLL、PLL，列出下周期优先练习的公式。']
+]
+const links={
+'XC 大师':'https://www.thexcmaster.com/zh-CN/','Pair Lab':'index.html','TwistLab':'https://twistlab.app/en/academia/f2l-avanzado',
+'PLL':'https://jperm.net/algs/pll','OLL':'https://jperm.net/algs/oll','csTimer':'https://cstimer.net/',
+'预判训练':'https://twysty.vercel.app/lookahead','xcross.gg':'https://xcross.gg/practice','复原诊断':'https://twysty.vercel.app/analyzer'}
+function tasks(w){
+ const [,c,f,l]=weeks[w],early=w<4,late=w>=8
+ const rows=[['Cross'+(w>=6?' + 1':''),early?15:10,c,[w<6?'XC 大师':'xcross.gg']],
+ ['F2L'+(late?' · 预判':''),early||late?20:15,f,[early||w===5||w===6?'TwistLab':late?'预判训练':'Pair Lab']]]
+ if(!early&&!late)rows.push(['Lookahead',15,'先闭眼做一对，再慢拧跟踪下一组角棱。',['预判训练']])
+ rows.push(['顶层训练',early?15:10,l,w<3?['PLL']:['OLL','PLL']],
+ ['完整复原',late?15:10,'正常计时，保留快慢成绩，留意最长的一次停顿。',['csTimer']])
+ if(late)rows.push(['复盘',5,'回看一次慢成绩，写下明天要改的一个动作。',['复原诊断']])
+ return rows
+}
+const fields=[['best','单次最佳 · 秒'],['a5','Ao5 · 秒'],['a12','Ao12 · 秒'],['a100','Ao100 · 秒'],['c','Cross · 秒'],['f','F2L · 秒'],['o','OLL · 秒'],['p','PLL · 秒'],['oll','已掌握 OLL / 57',57],['pll','已掌握 PLL / 21',21]]
+$('fields').innerHTML=fields.map(([id,name,max])=>'<label>'+name+'<input type="number" id="'+id+'" placeholder="—" '+(max?'min="0" step="1" max="'+max+'"':'step="any" min="0.001" max="9999"')+'></label>').join('')
+const key='pairlab.sub10.v1',ms=86400000
+function localDay(){const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/ms}
+const iso=d=>new Date(d*ms).toISOString().slice(0,10)
+function valid(x){
+ if(!x||x.version!==1||!Number.isInteger(x.start)||Math.abs(x.start)>1000000||!x.days||typeof x.days!=='object'||Array.isArray(x.days))return false
+ return Object.entries(x.days).every(([k,r])=>/^(?:[0-9]|[1-7][0-9]|8[0-3])$/.test(k)&&r&&Array.isArray(r.done)&&r.done.every(v=>typeof v==='boolean')&&typeof r.note==='string'&&r.note.length<=1500&&fields.every(([id,,max])=>r[id]===undefined||Number.isFinite(r[id])&&(max?Number.isInteger(r[id])&&r[id]>=0&&r[id]<=max:r[id]>0&&r[id]<=9999)))
+}
+let db={version:1,start:localDay(),days:{}},locked=false
+function warn(msg){$('warning').hidden=false;$('warning').textContent=msg}
+function save(){
+ if(locked)return false
+ try{localStorage.setItem(key,JSON.stringify(db));$('warning').hidden=true;return true}
+ catch{warn('浏览器无法保存记录，请在关闭前导出备份。');return false}
+}
+try{
+ const raw=localStorage.getItem(key)
+ if(raw){const data=JSON.parse(raw);if(!valid(data))throw Error();db=data}else save()
+}catch{locked=true;warn('无法读取原记录，自动保存已暂停。请导出备份或导入有效记录。')}
+const today=()=>Math.min(83,Math.max(0,localDay()-db.start))
+let day=today()
+const week=d=>Math.floor(d/7),rest=d=>d%7===6
+const get=d=>db.days[d]||{done:[],note:''}
+const entries=()=>Object.keys(db.days).map(Number).sort((a,b)=>b-a)
+const minutes=d=>rest(d)?0:tasks(week(d)).reduce((s,t,i)=>s+(get(d).done[i]?t[1]:0),0)
+const count=(from=0,to=84)=>entries().filter(d=>d>=from&&d<to&&minutes(d)===60).length
+const date=d=>iso(db.start+d).slice(5).replace('-','/')
+const last=id=>get(entries().find(d=>get(d)[id]!=null))[id]
+function stats(){
+ const n=count(),a=last('a100')
+ $('stats').innerHTML='<span><b>'+n+'</b>/ 72 天</span><span><b>'+entries().reduce((s,d)=>s+minutes(d),0)+'</b>分钟</span><span><b>'+(a==null?'—':a.toFixed(2))+'</b>Ao100</span>'
+}
+weeks.forEach((w,i)=>$('week').add(new Option('第 '+(i+1)+' 周',i)))
+function update(){
+ const w=week(day),start=w*7,m=minutes(day)
+ stats()
+ $('focus').textContent='第 '+(w+1)+' 周 · '+weeks[w][0]
+ $('week').value=w;$('prev').disabled=w===0;$('next').disabled=w===11
+ $('range').textContent=date(start)+' – '+date(start+6)
+ $('days').replaceChildren()
+ for(let i=start;i<start+7;i++){
+  const b=document.createElement('button'),v=minutes(i),dt=new Date((db.start+i)*ms)
+  b.className=v===60?'done':v||db.days[i]?'some':''
+  b.title=iso(db.start+i)+(rest(i)?' 休息':v===60?' 已打卡':' 已完成 '+v+' 分钟')
+  b.setAttribute('aria-pressed',i===day)
+  b.innerHTML=(db.start+i===localDay()?'今天':'周'+'日一二三四五六'[dt.getUTCDay()])+'<b>'+dt.getUTCDate()+'</b>'+(rest(i)?'休息':v===60?'✓':'<i></i>')
+  b.onclick=()=>openDay(i);$('days').append(b)
+ }
+ $('dayTitle').textContent=date(day)+(rest(day)?' · 休息日':' · 训练清单')
+ $('minutes').textContent=rest(day)?'自由安排':m+' / 60 分钟'
+ $('fill').style.width=m/60*100+'%'
+ $('check').hidden=rest(day)
+ $('check').disabled=db.start+day>localDay()
+ $('check').classList.toggle('complete',m===60)
+ $('check').textContent=$('check').disabled?'计划预览':m===60?'✓ 已打卡 · 点击撤销全部勾选':'全部完成并打卡'
+}
+function record(){
+ const r={done:Array.from($('tasks').querySelectorAll('input'),b=>b.checked),note:$('note').value}
+ for(const [id] of fields){
+  if(!$(id).validity.valid){$('status').textContent='请检查成绩范围';return false}
+  if($(id).value!=='')r[id]=Number($(id).value)
+ }
+ if(!r.done.some(Boolean)&&!r.note.trim()&&Object.keys(r).length===2)delete db.days[day]
+ else db.days[day]=r
+ $('status').textContent=save()?'已自动保存':'仅本次有效'
+ update();return true
+}
+function canLeave(){return $('scores').checkValidity()||confirm('有无效成绩，放弃尚未保存的修改？')}
+function openDay(d){
+ if(!canLeave()){$('week').value=week(day);return}
+ day=d
+ $('overview').hidden=true;$('dayView').hidden=false
+ $('daily').setAttribute('aria-pressed',true);$('progress').setAttribute('aria-pressed',false)
+ const r=get(day),future=db.start+day>localDay()
+ $('tasks').innerHTML=rest(day)?'<p style="margin-top:20px">今天休息。可以回顾本周的慢成绩，在笔记里写下下周想改善的一个动作。</p>':tasks(week(day)).map(([name,min,desc,refs],i)=>
+ '<div class="task"><label><input type="checkbox" '+(r.done[i]?'checked ':'')+(future?'disabled':'')+'><span><strong>'+name+'</strong><em>'+min+' min</em><small>'+desc+'</small></span></label><div class="links">'+refs.map(n=>'<a target="_blank" rel="noopener noreferrer" href="'+links[n]+'">'+n+' ↗</a>').join('')+'</div></div>').join('')
+ for(const [id] of fields)$(id).value=r[id]??''
+ $('note').value=r.note
+ for(const el of $('scores').elements)el.disabled=future
+ $('status').textContent=future?'计划预览':db.days[day]?'已记录':'选填 · 自动保存'
+ update()
+}
+$('tasks').onchange=e=>{if(!record()){e.target.checked=!e.target.checked;$('scores').reportValidity()}}
+$('check').onclick=()=>{
+ if(!$('scores').reportValidity())return
+ const v=minutes(day)!==60
+ $('tasks').querySelectorAll('input').forEach(el=>el.checked=v)
+ record()
+}
+$('scores').oninput=record
+$('scores').onsubmit=e=>{e.preventDefault();if(record()&&$('warning').hidden)$('status').textContent='✓ 已保存'}
+$('prev').onclick=()=>openDay(day-7)
+$('next').onclick=()=>openDay(day+7)
+$('week').onchange=e=>openDay(Number(e.target.value)*7+day%7)
+$('today').onclick=()=>{if(localDay()<db.start||localDay()>db.start+83)$('settings').click();else openDay(today())}
+$('daily').onclick=()=>openDay(day)
+function overview(){
+ if(!canLeave())return
+ $('overview').hidden=false;$('dayView').hidden=true
+ $('daily').setAttribute('aria-pressed',false);$('progress').setAttribute('aria-pressed',true)
+ $('focus').textContent='12 周路线 · 目标为 Ao100 低于 10 秒'
+ const n=count(),pct=Math.round(n/72*100)
+ $('percent').textContent=n+' / 72 天 · '+pct+'%';$('totalFill').style.width=pct+'%'
+ $('mastery').textContent='最近记录　 OLL '+(last('oll')??'—')+' / 57　 PLL '+(last('pll')??'—')+' / 21'
+ $('road').innerHTML=['打牢基础 · Sub-15','提高效率 · Sub-12','连续复原 · 冲击 Sub-10'].map((title,p)=>'<div class="box"><h2>'+title+'</h2>'+weeks.slice(4*p,4*p+4).map(([name],i)=>{
+ const w=p*4+i
+ return '<button data-day="'+w*7+'"><span class="accent">第 '+(w+1)+' 周　'+count(w*7,w*7+7)+' / 6 天</span><small>'+name+' →</small></button>'
+ }).join('')+'</div>').join('')
+ const list=entries(),points=list.filter(d=>get(d).a100!=null).reverse()
+ const head='<tr><th>日期</th><th>分钟</th>'+fields.map(([,n])=>'<th>'+n.split(' ')[0]+'</th>').join('')+'<th>复盘笔记</th></tr>'
+ $('history').innerHTML=list.length?'<table>'+head+list.map(d=>'<tr><td><button class="accent" data-day="'+d+'">'+date(d)+'</button></td><td>'+minutes(d)+'</td>'+fields.map(([id])=>'<td>'+(get(d)[id]??'—')+'</td>').join('')+'<td></td></tr>').join('')+'</table>':'<p class="muted">勾选任务或记录成绩后，历史会显示在这里。</p>'
+ $('history').querySelectorAll('td:last-child').forEach((el,i)=>el.textContent=get(list[i]).note)
+ if(points.length<2){$('chart').textContent='在两个不同日期填写 Ao100 后显示趋势。';return}
+ const a=points.map(d=>get(d).a100),hi=Math.max(10,...a)+.5,lo=Math.min(10,...a)-.5
+ const y=v=>18+106*(hi-v)/(hi-lo),x=d=>30+540*(d-points[0])/(points.at(-1)-points[0])
+ $('chart').innerHTML='<svg viewBox="0 0 600 158" style="width:100%;max-height:230px" aria-label="Ao100 趋势"><path d="M20 '+y(10)+'h560" stroke="#13a078" stroke-dasharray="5 4"/><text x="0" y="'+y(10)+'" fill="#13775c">10</text><polyline fill="none" stroke="#3459df" stroke-width="3" points="'+points.map(d=>x(d)+','+y(get(d).a100)).join(' ')+'"/>'+points.map(d=>'<circle cx="'+x(d)+'" cy="'+y(get(d).a100)+'" r="4" fill="#3459df"><title>'+date(d)+' · '+get(d).a100+'s</title></circle>').join('')+'<text x="5" y="150">'+date(points[0])+' · '+a[0]+'s</text><text x="595" text-anchor="end" y="150">'+date(points.at(-1))+' · '+a.at(-1)+'s</text></svg>'
+}
+$('progress').onclick=overview
+$('overview').onclick=e=>{const b=e.target.closest('[data-day]');if(b){openDay(Number(b.dataset.day));window.scrollTo(0,0)}}
+$('settings').onclick=()=>{if(canLeave()){$('start').value=iso(db.start);$('config').showModal()}}
+$('cancel').onclick=()=>$('config').close()
+$('apply').onclick=()=>{
+ const start=$('start').valueAsNumber/ms
+ if(!Number.isInteger(start)||!valid({...db,start})||start+(entries()[0]??0)>localDay())return alert('请选择有效日期，开始日及已有训练记录不能晚于今天。')
+ db.start=start;save();$('config').close();openDay(today())
+}
+$('backup').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}))
+ a.download='PairLab-Sub10-'+iso(localDay())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('restore').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ e.target.value=''
+ let data
+ try{data=JSON.parse(await f.text());if(!valid(data))throw Error()}catch{return alert('无法读取，请使用此页面导出的 JSON 备份。')}
+ if(canLeave()&&confirm('用备份中的 '+Object.keys(data.days).length+' 天记录替换当前计划？建议先导出原记录。')){
+ db=data;locked=false;save();openDay(today())
+ }
+}
+openDay(today())
+</script>
+</body></html>
