@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>魔方工具箱 · Pair Lab</title>
+<style>
+*{box-sizing:border-box}
+html{overflow-y:scroll}
+@supports (scrollbar-gutter:stable){
+  html{overflow-y:auto;scrollbar-gutter:stable}
+}
+aside{line-height:22px}
+body{margin:auto;width:min(1120px,91%);background:#f8f9fc;color:#172039;font:15px Arial,"Microsoft YaHei",sans-serif;--blue:#3557df}
+a,button{color:inherit;text-decoration:none}
+header,section,.bar,nav,label,article,a,button{display:flex;align-items:center}
+header{height:78px;justify-content:space-between}
+header a{gap:9px;font-size:14px;color:#56617a}
+.logo{font:bold 22px Arial;letter-spacing:-1px;color:#151d34}
+.logo i{width:25px;height:25px;background:conic-gradient(#ffb941 25%,var(--blue) 0 50%,#86a3ff 0 75%,var(--blue) 0);border-radius:6px;mask:linear-gradient(90deg,black 46%,transparent 46% 54%,black 54%) intersect,linear-gradient(black 46%,transparent 46% 54%,black 54%)}
+section{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(110deg,#edf2ff,#dbe5ff);padding:38px 5%;isolation:isolate}
+section:before{content:"";position:absolute;inset:0;background:radial-gradient(#849fe48c 1px,transparent 1px) 0 0/15px 15px;mask-image:linear-gradient(90deg,transparent 39%,black);z-index:-2}
+#art{position:absolute;right:3%;width:340px;z-index:-1}
+small{font:bold 11px Arial;letter-spacing:2px;color:var(--blue)}
+h1{font-size:clamp(32px,4vw,46px);letter-spacing:-1px;margin:9px 0}
+p{color:#566481;margin:0;line-height:1.7}
+.bar{margin:30px 0 22px;justify-content:space-between;gap:15px;flex-wrap:wrap}
+nav{gap:4px;flex-wrap:wrap}
+button,input{font:inherit;border:0;background:none}
+button{white-space:nowrap;cursor:pointer;padding:10px 12px;border-radius:30px;color:#59637b;font-size:14px}
+button:hover{background:#e9edfa}
+button[aria-pressed=true]{background:var(--blue);color:white}
+label{background:white;border:1px solid #dfe4ef;padding:10px 14px;border-radius:12px;color:#77849e;gap:9px}
+label:focus-within{border-color:var(--blue)}
+input{outline:none;width:170px;font-size:14px}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:50px}
+article{background:white;border:1px solid #e5e8f1;border-radius:17px;position:relative;padding:21px;transition:.18s;gap:13px;flex-wrap:wrap}
+article:hover{border-color:#b5c6ff;box-shadow:0 7px 22px #263b7910;transform:translateY(-2px)}
+article a{gap:12px;font-size:18px;font-weight:bold;flex:1;letter-spacing:-.35px}
+article a:before{content:"";position:absolute;inset:0}
+article i{display:grid;place-items:center;background:var(--tint);color:var(--ink);width:42px;height:42px;border-radius:13px;flex:none}
+article p{width:100%;font-size:14px}
+article button{position:relative;padding:6px;color:#a1abc1}
+article button[aria-pressed=true]{background:#fff6d9;color:#d08b11}
+article button[aria-pressed=true] svg{fill:#ffcb54}
+article footer{font-size:12px;color:#77839c;width:100%;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eff1f6;padding-top:13px}
+article:hover footer,article:hover a,header a:hover{color:var(--blue)}
+aside{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:bold;margin:0 0 15px}
+aside span{color:#8491ab;font-size:13px}
+#empty{text-align:center;padding:40px}
+@media(max-width:1000px){main{grid-template-columns:repeat(2,1fr)}label{flex:1}input{width:100%}}
+@media(max-width:680px){main{grid-template-columns:1fr;gap:12px}header{height:64px}section{padding:25px 20px}section p{font-size:13px;max-width:155px}#art{width:215px;right:-37px}nav{width:100%}nav button{flex:auto;justify-content:center}.bar{margin:18px 0;gap:12px}label{order:-1}button{padding:9px 12px}article{padding:17px}small{font-size:10px;letter-spacing:1px}}
+@media(max-width:365px){#art{right:-60px}}
+</style>
+<header><a class="logo" href="index.html"><i></i>Pair Lab</a><a href="index.html">← 返回 F2L 训练</a></header>
+<section>
+<div><small>PAIR LAB &nbsp; / &nbsp; RESOURCES</small><h1>魔方工具箱</h1><p>查公式、练识别、看高手复盘。把常用的网站收藏起来。</p></div>
+<svg id="art" viewBox="0 0 340 220" aria-hidden="true">
+<ellipse cx="176" cy="192" rx="95" ry="10" fill="#345acc" opacity=".12"/>
+<path d="M32 150l247-126M64 201L316 72M14 92l235 122" fill="none" stroke="#9ab2f1" stroke-dasharray="4 5"/>
+<g id="cube" stroke="#182e69" stroke-linejoin="round" stroke-width="3"></g>
+<path d="M56 55h22M67 44v22M278 151h16M286 143v16" stroke="#4566df" stroke-width="3"/>
+</svg>
+</section>
+<div class="bar"><nav aria-label="网站分类"></nav><label><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7.5" cy="7.5" r="6"/><path d="m12 12 5 5"/></svg><input type="search" placeholder="搜索网站、App 或功能" aria-label="搜索网站或功能"></label></div>
+<aside aria-live="polite"></aside><main></main><p id="empty" hidden></p>
+<script>
+const $=s=>document.querySelector(s)
+function face(matrix,colors){
+  let tiles=''
+  for(let j=0;j<9;j++)tiles+='<rect x="'+j%3*30+'" y="'+Math.floor(j/3)*30+'" width="30" height="30" rx="4" fill="#'+colors[j]+'"/>'
+  $('#cube').innerHTML+='<g transform="matrix('+matrix+')">'+tiles+'</g>'
+}
+face('0.9 .45 -.9 .45 170 22',Array(8).fill('ffffff').concat('ffca46'))
+face('.9 .45 0 1 89 62.5',['608aff','608aff','ff795c',...Array(6).fill('527aff')])
+face('.9 -.45 0 1 170 103',['ffca46',...Array(8).fill('284bca')])
+const groups=['全部','F2L','公式','计时','复盘','社区','视频','魔方 APP','分析与计划','收藏']
+const sites=[
+[8,"Twysty · 训练计划","根据训练记录安排专项练习，查看推荐原因。","twysty.vercel.app/plan","浏览器 · 训练记录","training plan"],
+[8,"Twysty · Solve Doctor","粘贴打乱和复原步骤，查找低效环节。手动输入的分段用时为估算值。","twysty.vercel.app/analyzer","浏览器 · 手动复盘"],
+[8,"xcross.gg · 网页版","连接兼容智能魔方，查看 CFOP 四段耗时，逐步回放。部分分析需 Pro。","xcross.gg/","浏览器 · 智能魔方"],
+[8,"CubeSensei","回放每次转动和分段用时，在训练日历里安排练习。","cubesensei.com/","浏览器 · 智能魔方"],
+[8,"CuberPal","录制或上传复原视频，获取 AI 分段反馈和练习建议。","www.cuberpal.com/","iOS / 安卓 · 视频分析"],
+[1,"xcross.gg · XCross","按最短解步数选题，观察时同时规划十字和首对，再对照解法。","xcross.gg/trainer/xcross"],
+[1,"xcross.gg · 专项训练","练十字、F2L 配对和从最后一对到 OLL 的衔接。","xcross.gg/practice"],
+[1,"Twysty · Lookahead","练习做当前一对时寻找下一对，减少 F2L 停顿。","twysty.vercel.app/lookahead"],
+[7,"XC 大师","按步数练习十字预判，分析比赛打乱。","www.thexcmaster.com/zh-CN/","iOS / 安卓 · 官网","XC大师 XC Master"],
+[7,"DCTimer","练十字和 XCross，查看成绩分布与趋势。","dctimer.cn/","iOS / 安卓 · 官网"],
+[7,"CubeTime","在 iPhone 上计时、分组管理训练成绩。","cubetime.app/","iOS · 官网"],
+[7,"Cubic Timer","开源计时器，支持外接 Stackmat 计时器。","github.com/hato-ya/CubicTimer/releases","安卓 · GitHub Releases"],
+[7,"Twisty Timer","记录每次打乱和成绩，跟踪平均用时。","play.google.com/store/apps/details?id=com.aricneto.twistytimer","安卓 · Google Play"],
+[7,"魔方星球","连接 GAN 智能魔方，参加在线对战。","apps.apple.com/cn/app/id1524781423","iOS · App Store","CubeStation"],
+[7,"魔方学院","跟着 3D 教程学习复原，也能计时和求解。","apps.apple.com/cn/app/id1228471305","iOS · App Store"],
+[7,"xcross.gg","用手机计时，穿插练习魔方公式。","play.google.com/store/apps/details?id=gg.xcross","安卓 · Google Play"],
+[1,"XCross Trainer","同时规划底十字和第一组 F2L。","or18.github.io/RubiksSolverDemo/xcross_trainer"],
+[1,"XXCross Trainer","挑战在完成十字时一起解好两组 F2L。","or18.github.io/RubiksSolverDemo/xxcross_trainer"],
+[4,"Rubik’s Cube Solver","输入打乱，对比十字、伪 F2L 和顶层解法。","or18.github.io/RubiksSolverDemo/"],
+[2,"Tao Yu · Alg Trainer","自选公式集反复练习，支持智能魔方。","tao-yu.github.io/Alg-Trainer/"],
+[5,"粗饼 · 中国魔方赛事网","查国内赛事日程、报名信息和比赛成绩。","cubing.com/"],
+[3,"Timer Bridge","在不同计时器之间转换训练记录格式。","github.com/JackPeng-Coder/timer-bridge"],
+[1,'SpeedCubeDB · F2L','对比同一组角棱的多种配对和入槽手法。','speedcubedb.com/a/3x3/F2L'],
+[1,'Twysty','分开练识别和执行，复习反应慢的题。','twysty.vercel.app/f2l'],
+[1,'TwistLab','练左右后槽，学习取出卡在槽里的角棱。','twistlab.app/en/academia/f2l-avanzado'],
+[3,'csTimer','生成专项打乱，记录单次成绩和平均值。','cstimer.net/'],
+[4,'CubeDB','输入复原步骤，逐步回放并高亮目标块。','cubedb.net/'],
+[4,'reco.nz','跟着高手的比赛复盘，看他们先选哪一对。','reco.nz/'],
+[1,'F2L.app','集中练习角棱配对和入槽。','f2l.app/'],
+[1,'F2L Trainer','用独立训练器反复练习 F2L 题型。','f2l-trainer.top/'],
+[1,'Cubeathon','跟着 3D 魔方练习 41 个标态。','www.cubeathon.com/guides/practice-f2l-online'],
+[1,'Alon Swartz','查找单个角块或棱块落入错误槽的解法。','www.alonswartz.org/cube/f2l/'],
+[1,'Cubefreak · F2L','根据棱块朝向和目标槽判断配对方式。','defhacks.github.io/cubefreak-mirror/speed/advancedf2l/manual.html'],
+[1,'Cubefreak · Jeff2L','研究角棱都不在顶层时的错槽处理。','defhacks.github.io/cubefreak-mirror/speed/advancedf2l/jeff2l.html'],
+[2,'SpeedCubeDB','按公式集查询 OLL、PLL、COLL 和 ZBLL。','speedcubedb.com/'],
+[2,'J Perm','从 CFOP 教程进入 OLL 和 PLL 训练。','jperm.net/'],
+[2,'Best Site Ever','按题型反复练习顶层公式。','bestsiteever.net/'],
+[2,'SpeedcubeQuest','查找公式，收藏适合自己手法的解法。','speedcube.quest/'],
+[2,'CubeSkills','跟随 Feliks Zemdegs 系统学习速拧。','www.cubeskills.com/'],
+[2,'SpeedSolving Wiki','查阅公式集、复原方法和魔方术语。','www.speedsolving.com/wiki/index.php/Main_Page'],
+[2,'alg.cubing.net','输入公式看动画，逐步检查每次转动。','alg.cubing.net/'],
+[3,'Cubeast','了解智能魔方连接和分阶段计时分析。','www.cubeast.com/'],
+[3,'Cubeast App','直接进入训练应用，连接智能魔方。','app.cubeast.com/'],
+[4,'CubingApp','按项目和地区浏览选手排名与成绩统计。','cubingapp.com/'],
+[5,'SpeedSolving','在论坛查找速拧技巧和进阶方法讨论。','www.speedsolving.com/'],
+[5,'Reddit · r/Cubers','看看魔友在练什么、用什么工具。','www.reddit.com/r/Cubers/'],
+[5,'WCA','世界魔方协会官网，查询规则和选手资料。','www.worldcubeassociation.org/'],
+[5,'WCA · 世界排名','查看三阶单次成绩世界排名。','www.worldcubeassociation.org/results/rankings/333/single'],
+[5,'WCA · 比赛日历','按时间和地区寻找附近的魔方比赛。','www.worldcubeassociation.org/competitions'],
+[6,'J Perm · 化繁为简','把难处理的 F2L 情况转成简单配对。','www.youtube.com/watch?v=JoIFXbT-teM'],
+[6,'J Perm · 错槽处理','看角棱落入错误槽时如何取出和配对。','www.youtube.com/watch?v=J43sEosrDTc'],
+[6,'J Perm · 频道','浏览速拧教程、手法示范与进阶技巧。','www.youtube.com/@JPerm']
+]
+const paths=['M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10','M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v5H4zM14 15h6v5h-6z','M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15','M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 14l3-4M10 2h4M12 2v4M18 8l2-2','M3 10a9 9 0 1 1 1 7M3 4v6h6M12 8v5l3 2','M3 4h18v13H9l-6 4zM8 9h8M8 13h5','M3 5h18v14H3zM10 9l5 3-5 3z','M12 3l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z','M6 18 18 6M6 6h12v12']
+const icon=(n,w=22)=>'<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[n]+'"/></svg>'
+paths.splice(7,0,'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M10 5h4M11 19h2')
+paths.splice(8,0,'M3 3v18h18M7 16v-3M12 16V9M17 16V5')
+const hues=[0,226,265,168,24,197,352,192,252]
+const favorites=groups.indexOf('收藏')
+let group=0,stars=new Set()
+try{stars=new Set(JSON.parse(localStorage.getItem('pairLab.links')||'[]'))}catch{}
+;[0,1,8,7,2,3,4,5,6,favorites].forEach(i=>{
+ const name=groups[i]
+ const b=document.createElement('button')
+ b.textContent=name
+ b.value=i
+ b.onclick=()=>{group=i;render()}
+ $('nav').append(b)
+})
+function render(){
+ const q=$('input').value.trim().toLowerCase()
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',Number(b.value)===group))
+ const list=sites.filter(([g,n,d,url,platform="",aliases=""])=>(!group||group===g||group===8&&url.includes("cubeast.com/")||group===7&&n==="CuberPal"||group===favorites&&stars.has(url))&&[groups[g],n,d,url,platform,aliases,platform.includes("安卓")?"Android":""].join(' ').toLowerCase().includes(q))
+ $('aside').innerHTML=(q?'搜索结果':group?groups[group]:'全部资源')+' <span>'+list.length+'</span>'
+ $('#empty').hidden=!!list.length
+ $('#empty').textContent=group===favorites&&!stars.size?'点击卡片右上角的星标，收藏常用网站。':'没有匹配的资源，试试其他关键词或分类。'
+ $('main').replaceChildren()
+ for(const [g,n,d,url,platform] of list){
+   const el=document.createElement('article'),h=hues[g]
+   el.style.cssText='--ink:hsl('+h+' 67% 44%);--tint:hsl('+h+' 85% 96%)'
+   el.innerHTML='<a target="_blank" rel="noopener noreferrer" href="https://'+url+'"><i>'+icon(g)+'</i>'+n+'</a><button aria-label="收藏 '+n+'" aria-pressed="'+stars.has(url)+'">'+icon(9,19)+'</button><p>'+d+'</p><footer>'+(platform||url.split('/')[0].replace(/^www\./,''))+icon(10,17)+'</footer>'
+   el.querySelector('button').onclick=e=>{
+     if(stars.has(url))stars.delete(url);else stars.add(url)
+     try{localStorage.setItem('pairLab.links',JSON.stringify([...stars]))}catch{}
+     e.currentTarget.setAttribute('aria-pressed',stars.has(url))
+     if(group===favorites)render()
+   }
+   $('main').append(el)
+ }
+}
+$('input').oninput=render
+render()
+</script>
+</html>
