@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>魔方资源导航 · F2L / Cross / OLL / PLL / 社区</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --bg:#f5f5f7; --card:#fff; --ink:#1d1d1f; --dim:#6e6e73; --line:#e5e5ea;
+  --accent:#0071e3; --accent-soft:#e8f1fd; --warn:#b2500c; --warn-soft:#fff3e2;
+  --ok:#087451; --ok-soft:#e0f7ee; --r:18px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--font);
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(245,245,247,.88);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:14px;padding:14px 0 10px}
+h1{font-size:21px;font-weight:650;letter-spacing:-.02em;margin:0;white-space:nowrap;line-height:1.2}
+h1 span{color:var(--dim);font-weight:500}
+#q{flex:1;min-width:120px;max-width:400px;margin-left:auto;padding:9px 14px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;
+  font:inherit;font-size:14px;color:inherit;outline:none}
+#q:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.count{font-size:13px;color:var(--dim);white-space:nowrap}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;color:var(--dim);
+  font:inherit;font-size:13px;padding:6px 13px;border-radius:999px;cursor:pointer;transition:.15s}
+.chips button:hover{color:var(--ink)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+
+main{padding:26px 0 60px}
+section{margin-bottom:34px;scroll-margin-top:132px}
+section[hidden]{display:none}
+.sh{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.sh h2{font-size:19px;font-weight:650;letter-spacing:-.02em;margin:0;line-height:1.2}
+.sh .n{font-size:13px;color:var(--dim)}
+.sh .why{font-size:13px;color:var(--dim);margin-left:auto;text-align:right}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+
+.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:14px 16px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.card:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.06);border-color:#d5d5dc}
+.card .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .t b{font-size:15.5px;font-weight:640;letter-spacing:-.01em}
+.card .t b a{color:var(--ink)}
+.card .t b a:hover{color:var(--accent);text-decoration:none}
+.card p{margin:0;font-size:13.5px;color:var(--dim)}
+.card .u{font:12px/1.4 ui-monospace,Consolas,monospace;color:#8a8a90;word-break:break-all}
+.card .u:hover{color:var(--accent);text-decoration:none}
+.tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;
+  background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.cn{background:var(--ok-soft);color:var(--ok)}
+.tag.pay{background:var(--warn-soft);color:var(--warn)}
+.tag.app{background:#efe9fb;color:#5b3fd1}
+.tag.new{background:#fde9ef;color:#b01e4b}
+.card.pick{border-color:#cfe0f8;background:linear-gradient(#fff,#f7faff)}
+
+.notes{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 20px}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:6px 0;font-size:14px;color:#3a3a3f}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:12.5px;color:var(--dim)}
+#empty{display:none;text-align:center;padding:50px 0;color:var(--dim)}
+
+@media(max-width:640px){
+  .top{flex-wrap:wrap}
+  h1{font-size:19px}
+  #q{max-width:none;order:3;flex-basis:100%;margin-left:0}
+  .sh .why{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>魔方资源导航 <span>· 工具 / 教程 / 社区</span></h1>
+      <input id="q" type="search" placeholder="搜索：xcross、oll、b站、reddit、复盘…" autocomplete="off" aria-label="搜索">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="按分类筛选"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="empty">没有匹配的结果，换个关键词试试</div>
+  <div id="app"></div>
+
+  <section id="notes" data-cat="notes">
+    <div class="sh"><h2>备注</h2><span class="n">几个坑</span></div>
+    <div class="notes">
+      <ul>
+        <li><b>老牌十字训练器 net13.net/Cube/Cross/ 已失效</b>，别再找了。替代品：<a href="https://christianvaughngames.com/C2F2L/" target="_blank" rel="noopener">C2F2L</a>、<a href="https://www.rubikstrainer.com/" target="_blank" rel="noopener">Rubik's Trainer</a>。</li>
+        <li>XC 大师有<b>网页版</b>，不用装 App：<a href="https://www.thexcmaster.com/" target="_blank" rel="noopener">thexcmaster.com</a>。</li>
+        <li>标 <span class="tag new">新站</span> 的是 2026 年才上线的，功能描述很猛但没经过长期验证，先试再决定要不要当主力。</li>
+        <li>蓝牙智能魔方的训练功能依赖 Web Bluetooth，<b>只有桌面 Chrome / Edge / Android Chrome 支持</b>，Safari 和所有 iOS 浏览器都不支持。</li>
+        <li>CubeSkills（菲神）部分视频收费；Cubeast 的训练功能在付费墙后面；其余标注免费的都能直接用。</li>
+        <li>YouTube、Reddit 需要网络条件才能访问。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  整理于 2026-12-19 · 共 <span id="total"></span> 个链接 · 点标题直接打开，Ctrl/⌘ + 点击开新标签页
+</footer>
+
+<script>
+const DATA = [
+  {
+    id:"pick", name:"先看这 5 个", why:"如果只点 5 个链接",
+    items:[
+      {t:"XC 大师（网页版）", u:"https://www.thexcmaster.com/", d:"十字 / XC / XXC / 3XC / 4XC 求解，六色底，WCA 真实打乱。不用装 App。", tags:["cn"]},
+      {t:"SpeedCubeDB", u:"https://speedcubedb.com/", d:"公式库圣经。自带十字训练器、双面 PLL 识别、打乱分析。"},
+      {t:"J Perm", u:"https://jperm.net/", d:"教程 + OLL / PLL / CLL / WV 训练器，公认最良心的入门站。"},
+      {t:"r/Cubers", u:"https://www.reddit.com/r/Cubers/", d:"最大英文社区，有每日讨论帖和 Discord。"},
+      {t:"魔方吧", u:"http://bbs.mf8-china.com/", d:"中文最大论坛，CFOP / 桥式 / 盲拧分区，精华帖质量高。", tags:["cn"]}
+    ]
+  },
+  {
+    id:"cross", name:"Cross / XCross / F2L 训练器", why:"提速的真正瓶颈在这一段",
+    items:[
+      {t:"XC 大师", u:"https://www.thexcmaster.com/", d:"十字 / XC / XXC / 3XC / 4XC 全类型求解，WCA 真实打乱，AI 解析 + 3D 演示。", tags:["cn"]},
+      {t:"C2F2L 十字训练器", u:"https://christianvaughngames.com/C2F2L/", d:"老牌十字训练器，8 个难度等级，练十字效率的经典工具。"},
+      {t:"cubelytics 训练器", u:"https://cubelytics.net/trainers", d:"Cross 规划与拧动分开计时、Cross+1 八级难度、F2L 预判器、OLL 预判器。免费。"},
+      {t:"CubeRhino", u:"https://cuberhino.com/trainers", d:"Cross / X-Cross / Cross+1 / Cross+2 分级训练，还能生成「今日 20 分钟训练计划」。", tags:["new"]},
+      {t:"Cube Resolver · XCross", u:"https://www.cuberesolver.com/huong-dan/en/xcross", d:"XCross 求解器（≤10 步），标明入槽位置并 3D 播放。", tags:["new"]},
+      {t:"SpeedCubeDB 十字训练器", u:"https://speedcubedb.com/", d:"除了公式库，还带 cross trainer、双面 PLL 识别、打乱分析器。"},
+      {t:"Cube Coach 网页版", u:"https://cubecoach.app/trainer", d:"按步数给你的 Cross / F2L / OLL·PLL 打分评级，支持接蓝牙智能魔方。", tags:["app"]},
+      {t:"Rubik's Trainer", u:"https://www.rubikstrainer.com/", d:"多合一：公式、识别、十字打乱、Cross+1 过渡训练。"}
+    ]
+  },
+  {
+    id:"alg", name:"OLL / PLL / F2L 公式库与训练器", why:"背公式 + 认情况",
+    items:[
+      {t:"SpeedCubeDB", u:"https://speedcubedb.com/", d:"公式库圣经，每种情况多条公式可选，带手法演示。"},
+      {t:"CubeDB", u:"https://cubedb.net/", d:"公式库 + 复盘模拟器，看高手解法。"},
+      {t:"AlgDb", u:"http://algdb.net/", d:"经典公式库，可给公式投票选出最流行的。"},
+      {t:"J Perm", u:"https://jperm.net/", d:"OLL / PLL / CLL / Winter Variation 训练器，新手友好。"},
+      {t:"Tao Yu Alg Trainer", u:"https://tao-yu.github.io/Alg-Trainer/", d:"支持 ZBLL / COLL / WV / ZBLS 等超多子集，真打乱，可自定义公式集。"},
+      {t:"bestsiteever", u:"https://bestsiteever.net/", d:"ZBLL / OLL / PLL 训练器 + PLL 识别训练器，做得非常细。"},
+      {t:"algtrainer", u:"https://algtrainer.com/", d:"通用公式训练器，界面干净。"},
+      {t:"SpeedCubeTrainer", u:"https://redblaze908.github.io/SpeedCubeTrainer/trainer/trainer.html", d:"从 Cross、F2L、OLL、PLL 一路到 VLS / ZBLL / COLL 全覆盖。"},
+      {t:"CubeDojang", u:"https://cubedojang.com/zh-cn", d:"中文。119 个 F2L / OLL / PLL 公式都能 3D 转动查看，每条公式发布前跑过自动测试。", tags:["cn","new"]},
+      {t:"Cubeathon", u:"https://cubeathon.com/", d:"公式库 + 识别速度测试（60 秒 3 条命）。", tags:["new"]},
+      {t:"SpeedSolvers", u:"https://speedsolvers.com/", d:"3D 公式动画 + 完整公式库 + 计时器 + AI 教练助手。", tags:["new"]},
+      {t:"blddb", u:"https://blddb.net/", d:"三盲专用公式库，分类清晰。", tags:["cn"]}
+    ]
+  },
+  {
+    id:"review", name:"复盘 / 解法分析", why:"XC 大师那一类：看懂自己每一把",
+    items:[
+      {t:"AI_CFOP", u:"http://aicfop.com/", d:"国产。接智能魔方记录每把，AI 给五档策略解法，分阶段用时 / 步数 / TPS + 3D 回放。", tags:["cn"]},
+      {t:"solve.vision", u:"https://solve.vision/", d:"把还原视频丢进去，自动重建成步数、TPS 等数据。"},
+      {t:"alg.cubing.net", u:"https://alg.cubing.net/", d:"公式 / 复盘动画播放器，网址即内容，方便分享解法。"},
+      {t:"Twizzle", u:"https://alpha.twizzle.net/", d:"复盘编辑器，写复盘和看复盘都靠它。"},
+      {t:"cubesolv.es", u:"https://cubesolv.es/", d:"高手复盘库。"},
+      {t:"333.fm", u:"https://333.fm/", d:"最少步（FMC）练习站，带插入查找工具。"},
+      {t:"xcross.gg", u:"https://apps.apple.com/cn/app/xcross-gg-timer-rubik-cube/id6800338617", d:"App，支持中文。智能魔方分段、XC / XXC 训练器、预判训练、好友对战。", tags:["app"]}
+    ]
+  },
+  {
+    id:"plan", name:"进步规划 / 系统教程", why:"不知道下一步学什么的时候看这里",
+    items:[
+      {t:"魔方进阶路线图", u:"https://cubingpro.com/3x3x3/roadmap", d:"中文。从第一次复原到 ZBLL 的六阶段路线，每个阶段有明确目标和该学什么。", tags:["cn"]},
+      {t:"CubeSkills（菲神）", u:"https://cubeskills.com/", d:"Feliks Zemdegs 的教程站，体系最正。部分视频收费。", tags:["pay"]},
+      {t:"Road to Sub-15（Wiki）", u:"https://speedsolving.com/wiki/index.php?title=Road_to_Sub-15_Second_Averages", d:"Speedsolving Wiki 上的提速路线，按时间节点列出该学什么。"},
+      {t:"Rubik's Trainer 方法论", u:"https://www.rubikstrainer.com/howto", d:"从十字到 COLL 的 17 步练习顺序，写得很具体。"},
+      {t:"CubingPro", u:"https://cubingpro.com/", d:"中文教程站，含 CFOP 各阶段讲解。", tags:["cn"]},
+      {t:"cubzor · CFOP 教程", u:"https://www.cubzor.com/zh/learn/cfop-method", d:"中文。带互动魔方演示 + 进步时间线（60s → 10s 各阶段该练什么）。", tags:["cn","new"]},
+      {t:"CubersDen", u:"https://cubersden.com/zh", d:"中文。从小雏菊到 CFOP 的八步学习路径，间隔重复公式训练器。", tags:["cn","new"]},
+      {t:"Ruwix", u:"https://ruwix.com/", d:"百科级参考站：记号、魔方种类、各种解法。"}
+    ]
+  },
+  {
+    id:"timer", name:"计时器 / 主力工具", why:"日常练什么都要用",
+    items:[
+      {t:"csTimer", u:"https://cstimer.net/", d:"最通用的计时器，功能最全（虚拟魔方、十字求解、训练打乱）。设置藏得深但值得学。", tags:["cn"]},
+      {t:"CubeDesk", u:"https://cubedesk.io/", d:"计时 + 训练器 + 在线对战，界面好看，有桌面版。"},
+      {t:"Cubeast", u:"https://www.cubeast.com/", d:"智能魔方分析最强：分阶段识别 / 执行时间、TPS、XCross 比例统计。训练功能部分收费。", tags:["pay"]},
+      {t:"cubelytics", u:"https://cubelytics.net/", d:"免费。查任意 WCA ID 的成绩统计 + 官方打乱练习 + CFOP 训练器。"},
+      {t:"Flowtimer", u:"https://flowtimer.io/", d:"全合一：普通魔方 / 智能魔方、1v1 竞速、公式训练、还原重构。"},
+      {t:"qqTimer", u:"https://qqtimer.net/", d:"轻量，全键盘操作。"}
+    ]
+  },
+  {
+    id:"yt", name:"YouTube 频道", why:"手把手看手法",
+    items:[
+      {t:"J Perm", u:"https://www.youtube.com/c/jperm/", d:"教程天花板，从入门到进阶全都有。"},
+      {t:"CubeHead", u:"https://www.youtube.com/@CubeHead", d:"讲解清晰 + 魔方史长视频，2-Look OLL/PLL 教程很适合入门。"},
+      {t:"Z3Cubing", u:"https://www.youtube.com/@Z3Cubing", d:"硬件评测 + 纪录现场反应。"},
+      {t:"BrodyTheCuber", u:"https://www.youtube.com/@BrodyTheCuber", d:"三速 / 单手心法、练习方法，风格和 J Perm 不同。"},
+      {t:"Feliks Zemdegs", u:"https://www.youtube.com/@FeliksZemdegs", d:"菲神本人的比赛和解法。"},
+      {t:"Max Park", u:"https://www.youtube.com/@MaxPark", d:"纪录保持者的训练日常。"},
+      {t:"Kevin Hays", u:"https://www.youtube.com/@KevinHays", d:"高阶速拧，Tuesday Tips 系列。"},
+      {t:"SpeedCubeReview", u:"https://www.youtube.com/@SpeedCubeReview", d:"硬件评测 + 技巧。"},
+      {t:"Cubing Encoded", u:"https://www.youtube.com/@CubingEncoded", d:"娱乐向 + 技巧挑战。"},
+      {t:"Tingman", u:"https://www.youtube.com/@Tingman", d:"轻松向魔方内容。"},
+      {t:"TheCubicle", u:"https://www.youtube.com/@TheCubicle", d:"调试、润滑、磁力强度等硬件设置教程。"},
+      {t:"LaZer0MonKey", u:"https://www.youtube.com/@LaZer0MonKey", d:"逐帧重建顶尖选手的解法。"},
+      {t:"badmephisto", u:"https://www.youtube.com/@badmephisto", d:"经典 F2L 老教程，一代人的入门。"}
+    ]
+  },
+  {
+    id:"bili", name:"B 站 / 中文视频", why:"中文讲解更省脑子",
+    items:[
+      {t:"鸟杰魔方", u:"https://space.bilibili.com/37811481", d:"体系最全：F2L 非标、OLL、PLL、ZBLL 合集，还有最少步教程。", tags:["cn"]},
+      {t:"魔方达人夏天", u:"https://space.bilibili.com/474846697", d:"入门保姆级，「10 分钟学会一种魔方」系列。", tags:["cn"]},
+      {t:"震我一下魔方宅", u:"https://search.bilibili.com/all?keyword=%E9%9C%87%E6%88%91%E4%B8%80%E4%B8%8B%E9%AD%94%E6%96%B9%E5%AE%85", d:"零基础细致，常见问题讲得耐心。", tags:["cn"]},
+      {t:"魔方根", u:"https://search.bilibili.com/all?keyword=%E9%AD%94%E6%96%B9%E6%A0%B9", d:"赛事资讯、世界纪录复盘、桥式教学。", tags:["cn"]},
+      {t:"魔方小站", u:"http://www.rubik.com.cn/", d:"老牌中文教学站，种类极全，但视频很久没更新了。", tags:["cn"]}
+    ]
+  },
+  {
+    id:"forum", name:"论坛 / 社区", why:"卡瓶颈的时候去问",
+    items:[
+      {t:"Reddit · r/Cubers", u:"https://www.reddit.com/r/Cubers/", d:"最大英文社区。每日讨论帖可以随便问「卡在 sub-20 怎么办」。"},
+      {t:"r/Cubers Wiki", u:"https://www.reddit.com/r/Cubers/wiki/index", d:"提速建议、魔方选购、发帖规范。"},
+      {t:"SpeedSolving 论坛", u:"https://www.speedsolving.com/", d:"老牌论坛，圈内大神都在，各种方法的深度讨论。"},
+      {t:"Speedsolving Wiki", u:"https://www.speedsolving.com/wiki/", d:"方法、公式、术语的社区百科。"},
+      {t:"TwistyPuzzles 论坛", u:"https://www.twistypuzzles.com/forum/", d:"异形魔方、魔方设计、收藏。"},
+      {t:"魔方吧", u:"http://bbs.mf8-china.com/", d:"中文最大论坛，2004 年建站，CFOP / 桥式 / 盲拧 / 高阶分区。", tags:["cn"]},
+      {t:"百度贴吧 · 魔方吧", u:"https://tieba.baidu.com/f?kw=%E9%AD%94%E6%96%B9", d:"活跃度高的中文交流地。", tags:["cn"]},
+      {t:"粗饼 · 中国魔方赛事网", u:"https://cubing.com/", d:"国内 WCA 比赛报名和成绩查询。", tags:["cn"]},
+      {t:"WCA 官网", u:"https://www.worldcubeassociation.org/", d:"世界魔方协会：全球比赛、选手成绩、纪录、规则。"},
+      {t:"WCA Live", u:"https://live.worldcubeassociation.org/", d:"比赛现场成绩实时看。"}
+    ]
+  },
+  {
+    id:"nav", name:"导航站 / 资源清单", why:"一次收藏一堆",
+    items:[
+      {t:"Awesome Twisty Puzzles", u:"https://github.com/neichen/awesome-twisty-puzzles", d:"GitHub 上最全的魔方资源清单，从入门到数学原理都有，持续维护。"},
+      {t:"speedcubing.com 工具清单", u:"https://www.speedcubing.com/SoftwareAndTrainers.html", d:"老牌导航站的软件与训练器清单，每条都有点评。"},
+      {t:"speedcube.com.br 中文导航", u:"https://speedcube.com.br/zh/sites", d:"33 个精选站，按解法 / 工具 / 公式 / 社区分类。", tags:["cn"]},
+      {t:"SlowerCuber 资源页", u:"https://slowercuber.net/beginner/resource/", d:"台湾站，教程站和 YouTube 频道的主观推荐。", tags:["cn"]},
+      {t:"魔方吧新人导航帖", u:"https://static.tieba.baidu.com/p/2658664302", d:"中文老帖，从入门到高阶的完整学习路线整理。", tags:["cn"]}
+    ]
+  }
+];
+
+const TAGNAME = {cn:"中文", pay:"部分收费", app:"App", new:"新站"};
+const app = document.getElementById("app");
+const chips = document.getElementById("chips");
+const q = document.getElementById("q");
+let active = "all";
+
+DATA.forEach(sec=>{
+  const el = document.createElement("section");
+  el.id = sec.id;
+  el.dataset.cat = sec.id;
+  el.innerHTML =
+    '<div class="sh"><h2>' + sec.name + '</h2><span class="n"></span>' +
+    '<span class="why">' + (sec.why||"") + '</span></div>' +
+    '<div class="grid">' + sec.items.map(function(it){
+      return '<div class="card' + (sec.id==="pick"?" pick":"") + '">' +
+        '<div class="t"><b><a href="' + it.u + '" target="_blank" rel="noopener">' + it.t + '</a></b>' +
+        (it.tags||[]).map(function(t){ return '<span class="tag ' + t + '">' + TAGNAME[t] + '</span>'; }).join("") +
+        '</div><p>' + it.d + '</p>' +
+        '<a class="u" href="' + it.u + '" target="_blank" rel="noopener">' + it.u.replace(/^https?:\/\//,"").replace(/\/$/,"") + '</a></div>';
+    }).join("") + '</div>';
+  app.appendChild(el);
+});
+
+function mkChip(id,label){
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = label;
+  b.dataset.id = id;
+  b.addEventListener("click", function(){
+    active = id;
+    chips.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x.dataset.id===id); });
+    apply();
+  });
+  chips.appendChild(b);
+}
+mkChip("all","全部");
+DATA.forEach(function(s){ mkChip(s.id, s.name.split(" / ")[0]); });
+mkChip("notes","备注");
+chips.firstChild.classList.add("on");
+
+function apply(){
+  const kw = q.value.trim().toLowerCase();
+  let shown = 0;
+  DATA.forEach(function(sec){
+    const el = document.getElementById(sec.id);
+    const catOk = active==="all" || active===sec.id;
+    let hits = 0;
+    el.querySelectorAll(".card").forEach(function(c){
+      const ok = catOk && (!kw || c.textContent.toLowerCase().indexOf(kw) !== -1);
+      c.hidden = !ok;
+      if(ok) hits++;
+    });
+    el.hidden = hits===0;
+    el.querySelector(".n").textContent = kw ? (hits + " / " + sec.items.length + " 个") : (sec.items.length + " 个");
+    shown += hits;
+  });
+  const notes = document.getElementById("notes");
+  const notesOk = (active==="all"||active==="notes") && (!kw || notes.textContent.toLowerCase().indexOf(kw)!==-1);
+  notes.hidden = !notesOk;
+  document.getElementById("empty").style.display = (shown===0 && notes.hidden) ? "block" : "none";
+  document.getElementById("count").textContent = (kw||active!=="all") ? ("显示 " + shown + " 个") : "";
+}
+q.addEventListener("input", apply);
+apply();
+
+document.getElementById("total").textContent = DATA.reduce(function(a,s){ return a + s.items.length; }, 0);
+</script>
+</html>
