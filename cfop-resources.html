@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CFOP 高阶技巧资料与 2025 年以后发布的教学视频整理。">
+  <title>CFOP 高阶技巧资料库</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17201e;
+      --muted: #5b6965;
+      --paper: #f5f7f3;
+      --card: #ffffff;
+      --line: #dce5df;
+      --green: #087f5b;
+      --green-soft: #e3f4eb;
+      --blue: #2867a4;
+      --blue-soft: #e7f0fa;
+      --orange: #bb5c21;
+      --orange-soft: #fff0e4;
+      --purple: #6851a6;
+      --purple-soft: #eee9fb;
+      --shadow: 0 16px 42px rgba(27, 49, 39, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #045b42; }
+    .wrap { width: min(1100px, calc(100% - 36px)); margin: 0 auto; }
+    .hero {
+      padding: 54px 0 34px;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(93, 180, 130, .17), transparent 24%),
+        linear-gradient(145deg, #eaf5ed 0%, #f6f8f4 58%, #f3f1fb 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: .14em; font-size: .76rem; font-weight: 800; }
+    h1 { margin: 8px 0 10px; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.12; letter-spacing: -.04em; }
+    .lead { max-width: 760px; margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .rule-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .rule { padding: 7px 12px; background: rgba(255,255,255,.75); border: 1px solid var(--line); border-radius: 999px; color: #34443d; font-size: .85rem; }
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 30px 0 0; }
+    .stage {
+      display: flex; align-items: center; gap: 12px; min-height: 85px;
+      padding: 13px 15px; background: rgba(255,255,255,.78); border: 1px solid var(--line); border-radius: 16px;
+    }
+    .stage:nth-child(1) { border-top: 4px solid var(--green); }
+    .stage:nth-child(2) { border-top: 4px solid var(--blue); }
+    .stage:nth-child(3) { border-top: 4px solid var(--orange); }
+    .stage:nth-child(4) { border-top: 4px solid var(--purple); }
+    .cube { display: grid; grid-template-columns: repeat(3, 10px); gap: 2px; flex: none; padding: 3px; background: #26332f; border-radius: 5px; transform: rotate(-7deg); }
+    .cube i { width: 10px; height: 10px; border-radius: 2px; background: #e9eee8; }
+    .cube.cross i:nth-child(2), .cube.cross i:nth-child(4), .cube.cross i:nth-child(5), .cube.cross i:nth-child(6), .cube.cross i:nth-child(8) { background: #f1d531; }
+    .cube.f2l i:nth-child(-n+6) { background: #e87a32; }
+    .cube.f2l i:nth-child(n+7) { background: #f1d531; }
+    .cube.oll i { background: #f1d531; }
+    .cube.pll i:nth-child(1), .cube.pll i:nth-child(2), .cube.pll i:nth-child(3) { background: #efb536; }
+    .cube.pll i:nth-child(4), .cube.pll i:nth-child(7) { background: #37a877; }
+    .cube.pll i:nth-child(5), .cube.pll i:nth-child(8) { background: #3979c4; }
+    .cube.pll i:nth-child(6), .cube.pll i:nth-child(9) { background: #db6058; }
+    .stage strong { display: block; font-size: 1rem; }
+    .stage small { display: block; color: var(--muted); font-size: .78rem; }
+    .nav-wrap { position: sticky; top: 0; z-index: 10; background: rgba(245,247,243,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    nav { display: flex; gap: 7px; overflow-x: auto; padding: 10px 0; }
+    nav a { white-space: nowrap; padding: 7px 11px; border-radius: 999px; text-decoration: none; font-size: .85rem; color: #40514a; }
+    nav a:hover { background: var(--green-soft); }
+    main { padding: 25px 0 68px; }
+    .note {
+      display: grid; grid-template-columns: auto 1fr; gap: 13px; align-items: start;
+      padding: 18px 20px; margin: 0 0 32px; background: #fff9e9; border: 1px solid #f0dfad; border-radius: 16px;
+    }
+    .note b { display: block; margin-bottom: 3px; }
+    .note p { margin: 0; color: #655633; }
+    .note-mark { font-size: 1.25rem; line-height: 1.3; }
+    section { scroll-margin-top: 76px; margin: 35px 0 48px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 15px; }
+    .section-head h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.025em; }
+    .section-head p { max-width: 550px; margin: 0; color: var(--muted); font-size: .93rem; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card { padding: 18px 19px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 5px 18px rgba(27,49,39,.035); }
+    .card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+    .card p { margin: 0 0 11px; color: var(--muted); font-size: .92rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 11px; }
+    .tag { display: inline-block; padding: 3px 8px; border-radius: 999px; background: #eef2ef; color: #43534c; font-size: .75rem; font-weight: 650; }
+    .tag.new { color: #155b42; background: var(--green-soft); }
+    .tag.lang { color: #684b14; background: #fff3d7; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: .87rem; }
+    .video-list { display: grid; gap: 8px; margin-top: 10px; }
+    .video { padding: 10px 12px; background: #f7faf8; border: 1px solid #e7eee9; border-radius: 11px; }
+    .video a { display: inline; font-weight: 700; }
+    .video .meta { display: block; margin-top: 2px; color: var(--muted); font-size: .78rem; }
+    .empty { padding: 14px 16px; background: #f7f5fc; border: 1px dashed #cfc5e8; border-radius: 13px; color: #574c74; font-size: .9rem; }
+    .path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    .path-card { padding: 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+    .path-card span { color: var(--green); font-size: .75rem; font-weight: 800; letter-spacing: .08em; }
+    .path-card h3 { margin: 3px 0 5px; font-size: 1rem; }
+    .path-card p { margin: 0; font-size: .87rem; color: var(--muted); }
+    .foot { border-top: 1px solid var(--line); padding: 21px 0 32px; color: var(--muted); font-size: .82rem; }
+    @media (max-width: 760px) {
+      .timeline { grid-template-columns: repeat(2, 1fr); }
+      .section-head { display: block; }
+      .section-head p { margin-top: 5px; }
+      .path { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 24px, 1100px); }
+      .hero { padding-top: 35px; }
+      .cards { grid-template-columns: 1fr; }
+      .timeline { gap: 8px; }
+      .stage { padding: 10px; gap: 9px; }
+      .stage small { font-size: .7rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">3×3 speedcubing · learning map</div>
+      <h1>CFOP 高阶技巧资料库</h1>
+      <p class="lead">按复原流程整理 Cross、F2L、最后槽、OLL 和 PLL。每张卡片先讲用途，再给资料与教学视频，方便按自己卡住的环节往下学。</p>
+      <div class="rule-row">
+        <span class="rule">视频筛选：只列 2025 年及以后发布</span>
+        <span class="rule">资料页可以较早，算法与概念仍可复用</span>
+        <span class="rule">冷门技术没有核实到新视频时会直接注明</span>
+      </div>
+      <div class="timeline" aria-label="CFOP 流程图">
+        <div class="stage"><span class="cube cross" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><div><strong>Cross · 底层十字</strong><small>规划、控十字、Cross+1</small></div></div>
+        <div class="stage"><span class="cube f2l" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><div><strong>F2L · 前两层</strong><small>配对、插入、连贯观察</small></div></div>
+        <div class="stage"><span class="cube oll" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><div><strong>OLL · 顶层朝向</strong><small>2-look、Full OLL、COLL</small></div></div>
+        <div class="stage"><span class="cube pll" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><div><strong>PLL · 顶层排列</strong><small>识别、手法、AUF、ZBLL</small></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap"><nav class="wrap" aria-label="页面目录">
+    <a href="#start">先看路线</a><a href="#cross">Cross</a><a href="#f2l">F2L</a><a href="#lastslot">最后槽</a><a href="#oll">OLL</a><a href="#pll">PLL</a><a href="#extensions">扩展方法</a>
+  </nav></div>
+
+  <main class="wrap">
+    <aside class="note" id="start">
+      <div class="note-mark" aria-hidden="true">🧭</div>
+      <div><b>如果你觉得复原时总在换手，先按这个顺序</b><p>先练 F2L 后槽插入和少转体解法，再练 keyhole 与 lookahead；遇到明确能省步的局面才做 X-Cross。转体不是越少越好，目标是少掉“为了看清或救一个 case 而被迫停顿”的转体。PLL 双面识别和顺手公式也能减少最后一层停顿。</p></div>
+    </aside>
+
+    <section id="cross">
+      <div class="section-head"><h2>01 · Cross：把第一步规划好</h2><p>Cross 不只是拼出十字；规划时同时看首组、选择好做的解法，并让后续 F2L 更顺。</p></div>
+      <div class="cards">
+        <article class="card">
+          <h3>十字规划、控十字与 Cross+1</h3>
+          <p>检查时追踪四条棱的位置与方向。控十字是挑一个更容易接 F2L 的十字解法；Cross+1 则把首个 F2L pair 也纳入规划，减少十字结束后的停顿。</p>
+          <div class="tag-row"><span class="tag">Cross planning</span><span class="tag">首组预判</span><span class="tag">Cross+1</span></div>
+          <div class="links"><a href="https://jperm.net/3x3/cfop/cross" target="_blank" rel="noreferrer">J Perm：Cross 与首组预测</a><a href="https://dan16ssd.github.io/cfop-3x3-guide/" target="_blank" rel="noreferrer">DannCube：Cross 练习与 X-cross trainer</a></div>
+          <div class="video-list">
+            <div class="video"><a href="https://www.youtube.com/watch?v=y5SuF1gQAn0" target="_blank" rel="noreferrer">How Cross+1 Took Me From 15s to Sub 10 (Full Tutorial)</a><span class="meta">Turn by Turn · 2026-07-09 · 英语 · Cross+1 与首组规划</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>X-Cross / XX-Cross</h3>
+          <p>X-Cross（常和 Cross+1 混称）是在做十字时一起完成一组 F2L；XX-Cross 再多完成一组。两者结果相近，有些资料会把 Cross+1 用来强调检查时规划十字和首组，而把 X-Cross 用来描述构块式解法。它们依赖打乱局面，不必每把硬做。可先练“看完十字后哪一个角、棱会到哪里”。</p>
+          <div class="tag-row"><span class="tag">X-Cross</span><span class="tag">XX-Cross</span><span class="tag">Cross+2</span><span class="tag lang">部分新视频为印地语</span></div>
+          <div class="links"><a href="https://jperm.net/3x3/cfop/cross" target="_blank" rel="noreferrer">J Perm：X-Cross 说明与练法</a><a href="https://www.speedsolving.com/wiki/index.php/Cross%2B1" target="_blank" rel="noreferrer">Speedsolving Wiki：Cross+1 / X-Cross</a></div>
+          <div class="video-list"><div class="video"><a href="https://www.youtube.com/watch?v=m5x3dF8O70c" target="_blank" rel="noreferrer">X Cross - Extended Cross Rubik's Cube Tutorial In Hindi</a><span class="meta">Technical &amp; Smart India · 2026-04-26 · 印地语</span></div></div>
+          <div class="empty" style="margin-top:9px">XX-Cross 单项新视频：目前没有核实到 2025 年后的合适教学；先用 Cross+1 / X-Cross 资料练预判即可。</div>
+        </article>
+        <article class="card">
+          <h3>多色底（Color Neutrality）</h3>
+          <p>能用多个颜色做 Cross；双面中性通常先练一对相反颜色，全色中性再扩到六色。它让你有机会选更顺的 Cross，但初期要多花检查时间。你说的“多向”如果是多种 Cross 颜色，指的就是这一项。</p>
+          <div class="links"><a href="https://jperm.net/3x3/cfop/cross" target="_blank" rel="noreferrer">J Perm：Cross 与不同颜色的选择</a><a href="https://dan16ssd.github.io/cfop-3x3-guide/" target="_blank" rel="noreferrer">DannCube：Cross 规划工具</a></div>
+          <div class="empty" style="margin-top:11px">专门讲多色底、且发布日期在 2025 年以后的教学视频：暂未核实到。相关新 Cross+1 视频可用于练检查与预判。</div>
+        </article>
+        <article class="card">
+          <h3>Cross 解法选择与手法</h3>
+          <p>比较步数、转体、手指可执行性，以及做完 Cross 后首组的位置。更短的解法不一定更快；要把接下来 F2L 的观察与动作一起考虑。</p>
+          <div class="links"><a href="https://jperm.net/3x3/cfop/cross" target="_blank" rel="noreferrer">J Perm：Cross 的进阶建议</a><a href="https://www.cube.academy/finger-tricks" target="_blank" rel="noreferrer">Cube Academy：手指技法资料</a></div>
+          <div class="empty" style="margin-top:11px">目前没有核实到 2025 年后的单独“Cross 控制”视频；Cross+1 教学会示范如何选利于首组的解法。</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="f2l">
+      <div class="section-head"><h2>02 · F2L：少转体、不断观察</h2><p>你提到换手多，这一段最值得优先看：后槽插入、少转体解法、keyhole 与 lookahead。</p></div>
+      <div class="cards">
+        <article class="card">
+          <h3>少转体、后槽与多角度解法</h3>
+          <p>熟悉前槽和后槽的插入角度，学会从当前握法直接解，而不是每遇到背面 case 就整颗转过去。必要时转体仍然合理，关键是能判断哪种动作更顺。</p>
+          <div class="tag-row"><span class="tag">Rotationless F2L</span><span class="tag">Back slots</span><span class="tag">多方向观察</span></div>
+          <div class="links"><a href="https://www.cube.academy/intermediate-f2l" target="_blank" rel="noreferrer">Cube Academy：中阶 F2L</a><a href="https://jperm.net/3x3/cfop/f2l" target="_blank" rel="noreferrer">J Perm：F2L 逻辑与优化</a><a href="https://dan16ssd.github.io/cfop-3x3-guide/" target="_blank" rel="noreferrer">DannCube：进阶 F2L</a></div>
+          <div class="video-list">
+            <div class="video"><a href="https://www.youtube.com/watch?v=1TzHHPJ_2HY" target="_blank" rel="noreferrer">How to Solve F2L in the Back [tips &amp; more]</a><span class="meta">CubeHead · 2025-03-27 · 英语 · 后槽与少转体</span></div>
+            <div class="video"><a href="https://www.youtube.com/watch?v=inPonVwHQrQ" target="_blank" rel="noreferrer">How to Solve Extra F2L Cases Without Rotations</a><span class="meta">CubeHead · 2025-04-03 · 英语 · 替代插入与减少转体</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Keyhole（钥匙孔）与 pseudoslotting</h3>
+          <p>Keyhole 借用一个空槽暂时移动或配对零件，再把已解好的槽恢复；pseudoslotting 则利用“看起来像完成”的假插入来调整其他零件。两者都能处理特定局面，不是每组都要套。</p>
+          <div class="tag-row"><span class="tag">Keyhole</span><span class="tag">Pseudoslotting</span><span class="tag">空槽运用</span></div>
+          <div class="links"><a href="https://www.speedsolving.com/wiki/index.php/Keyhole" target="_blank" rel="noreferrer">Speedsolving Wiki：Keyhole</a><a href="https://www.speedsolving.com/wiki/index.php/PseudoSlotting" target="_blank" rel="noreferrer">Speedsolving Wiki：Pseudoslotting</a><a href="https://www.cube.academy/intermediate-f2l" target="_blank" rel="noreferrer">Cube Academy：F2L 扩展解法</a></div>
+          <div class="video-list"><div class="video"><a href="https://www.youtube.com/watch?v=RSMWNOwUH2s" target="_blank" rel="noreferrer">How to Use Keyhole in F2L [the Best Way]</a><span class="meta">CubeHead · 2025-04-17 · 英语</span></div></div>
+          <div class="empty" style="margin-top:9px">Pseudoslotting 单项的新视频：暂未核实到 2025 年后的版本；可先看资料页与 F2L 少转体视频中的例子。</div>
+        </article>
+        <article class="card">
+          <h3>Lookahead、追踪与连贯解法</h3>
+          <p>解当前 pair 时，把视线移到下一组的位置。先慢转练追踪，再逐渐提速；如果只是转得更快却仍停下来找块，lookahead 不会变好。</p>
+          <div class="tag-row"><span class="tag">Lookahead</span><span class="tag">Tracking</span><span class="tag">连续观察</span></div>
+          <div class="links"><a href="https://jperm.net/3x3/cfop/f2l" target="_blank" rel="noreferrer">J Perm：F2L 与 lookahead</a><a href="https://www.cubeskills.com/tutorials/advanced-f2l" target="_blank" rel="noreferrer">CubeSkills：Advanced F2L 课程</a></div>
+          <div class="video-list"><div class="video"><a href="https://www.youtube.com/watch?v=1rh0qWL6e20" target="_blank" rel="noreferrer">Stop Pausing in F2L Learn Look Ahead for Faster Solves</a><span class="meta">BrainCube · 2026-05-23 · 英语</span></div></div>
+        </article>
+        <article class="card">
+          <h3>Multislotting 与 pair preservation</h3>
+          <p>Multislotting 在插入当前 pair 时顺便建立、保留或改善另一组；pair preservation 是避免当前动作拆散已经配好的 pair。重点是读懂零件轨迹，不需要背一大套公式。</p>
+          <div class="tag-row"><span class="tag">Multislotting</span><span class="tag">Pair preservation</span><span class="tag">Pair influence</span></div>
+          <div class="links"><a href="https://www.cubeskills.com/tutorials/advanced-f2l" target="_blank" rel="noreferrer">CubeSkills：Advanced F2L</a><a href="https://dan16ssd.github.io/cfop-3x3-guide/" target="_blank" rel="noreferrer">DannCube：高级 F2L 与练习器</a></div>
+          <div class="video-list"><div class="video"><a href="https://www.youtube.com/watch?v=wS0aHj07QPU" target="_blank" rel="noreferrer">How To Get Free Pairs Like Yiheng Wang (Multislotting Guide)</a><span class="meta">Dylan Miller · 2025-10-23 · 英语</span></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="lastslot">
+      <div class="section-head"><h2>03 · 最后槽：把 F2L 接到 OLL</h2><p>这些扩展会在最后一组 F2L 时影响顶层边或角的朝向。WV 比 VLS / ZBLS 窄得多，适合先了解。</p></div>
+      <div class="cards">
+        <article class="card">
+          <h3>Winter Variation（WV）</h3>
+          <p>符合特定条件时，解最后一组 F2L 的同时定向顶层角，跳过 OLL；之后仍要做 PLL。可以先学常见、顺手的组别，不必一开始背满。</p>
+          <div class="links"><a href="https://www.speedsolving.com/wiki/index.php?title=Winter_Variation" target="_blank" rel="noreferrer">Speedsolving Wiki：WV 概念</a><a href="https://cubeskills.com/tutorials" target="_blank" rel="noreferrer">CubeSkills：WV 算法与课程目录</a></div>
+          <div class="video-list"><div class="video"><a href="https://www.youtube.com/watch?v=8eQzskXe3V8" target="_blank" rel="noreferrer">Full Winter Variation Tutorial: Simple, Fast, and Fun</a><span class="meta">2025-05-30 · 英语 · 全套 WV 识别与公式</span></div></div>
+        </article>
+        <article class="card">
+          <h3>VLS（Valk Last Slot）</h3>
+          <p>在最后一组 corner-edge pair 已经配好、可直接插入的条件下，同时完成最后槽和 OLL。VLS 案例很多；先用精选易学案例理解适用局面。</p>
+          <div class="links"><a href="https://www.speedsolving.com/wiki/index.php/VLS" target="_blank" rel="noreferrer">Speedsolving Wiki：VLS 定义</a><a href="https://cubeskills.com/tutorials/easy-vls-algorithms" target="_blank" rel="noreferrer">CubeSkills：Easy VLS 算法</a></div>
+          <div class="empty" style="margin-top:11px">VLS 单项视频：目前未核实到 2025 年以后发布、且适合作为教学的版本。先用 WV 入门或看 Easy VLS 资料。</div>
+        </article>
+        <article class="card">
+          <h3>ZBLS / EOLS（边朝向控制）</h3>
+          <p>解最后一组 F2L 时同时把顶层棱定向。ZBLS 是大型公式集，通常与 ZBLL 搭配；学习量很大，属于进阶路线。EOLS 是常用描述名。</p>
+          <div class="links"><a href="https://www.speedsolving.com/wiki/index.php/EOLS" target="_blank" rel="noreferrer">Speedsolving Wiki：ZBLS / EOLS</a><a href="https://morganyeh06.github.io/zbls-trainer/" target="_blank" rel="noreferrer">ZBLS 在线练习器</a><a href="https://dan16ssd.github.io/cfop-3x3-guide/" target="_blank" rel="noreferrer">DannCube：edge control 与末槽</a></div>
+          <div class="video-list">
+            <div class="video"><a href="https://www.youtube.com/watch?v=amEKXGPV2as" target="_blank" rel="noreferrer">I Made a ZBLS Trainer! (Quick Tutorial)</a><span class="meta">Morgan Yeh · 2025-01-12 · 英语 · 练习器使用</span></div>
+            <div class="video"><a href="https://www.youtube.com/watch?v=o4c_gbVqaLk" target="_blank" rel="noreferrer">ZBLS series introduction!</a><span class="meta">Antonie Paterakis · 2025-04-02 · 英语 · 概念介绍</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="oll">
+      <div class="section-head"><h2>04 · OLL：顶层朝向</h2><p>先把 2-look OLL 做熟；如果开始背 Full OLL，用形状分组、识别提示和手法练习搭配。</p></div>
+      <div class="cards">
+        <article class="card">
+          <h3>2-look OLL → Full OLL</h3>
+          <p>2-look OLL 分两次定向顶层，公式量少；Full OLL 一次完成，共 57 种情况。学公式时同步练识别与手指动作，别只看公式表。</p>
+          <div class="links"><a href="https://jperm.net/3x3/cfop/ll" target="_blank" rel="noreferrer">J Perm：OLL / PLL 学习顺序</a><a href="https://speedcubedb.com/a/3x3/OLL" target="_blank" rel="noreferrer">SpeedCubeDB：OLL 公式与替代手法</a><a href="https://speedcubing.org/pages/full-oll" target="_blank" rel="noreferrer">Speedcubing.org：Full OLL 分组</a></div>
+          <div class="video-list"><div class="video"><a href="https://www.youtube.com/watch?v=-E23U8EK-yA" target="_blank" rel="noreferrer">How to Solve a Rubik's Cube FAST – CFOP Method Step by Step (3D Animated)</a><span class="meta">Linh Phùng · 2026-10-04 · 英语 · CFOP 总览与 2-look</span></div><div class="video"><a href="https://www.youtube.com/watch?v=6rcjUM_57AA" target="_blank" rel="noreferrer">Full OLL - My Algorithms + Fingertricks</a><span class="meta">Dynamic Cubing · 2026-06-19 · 英语 · Full OLL 案例与手法</span></div></div>
+        </article>
+        <article class="card">
+          <h3>手法、识别与减少换手</h3>
+          <p>挑适合自己手型的算法版本，练到不需要每次重握。先慢速准确，再逐渐加速；如果某个公式总卡顿，查替代公式而不是硬拧。</p>
+          <div class="links"><a href="https://www.cube.academy/finger-tricks" target="_blank" rel="noreferrer">Cube Academy：手指技法</a><a href="https://jperm.net/3x3/fingertricks" target="_blank" rel="noreferrer">J Perm：基础手法说明</a><a href="https://speedcubedb.com/a/3x3/OLL" target="_blank" rel="noreferrer">SpeedCubeDB：比较 OLL 公式</a></div>
+          <div class="video-list"><div class="video"><a href="https://www.youtube.com/watch?v=k147FYJa2Xg" target="_blank" rel="noreferrer">How to Turn as Fast as a Pro [Rubik's Cube Fingertricks 2026]</a><span class="meta">2026-02-16 · 英语 · 基础手法</span></div><div class="video"><a href="https://www.youtube.com/watch?v=nIbjx3XOk4Q" target="_blank" rel="noreferrer">How to Get Sub-10 on Rubik's Cube (Advanced Finger Tricks)</a><span class="meta">2026-06-07 · 英语 · 进阶手法</span></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pll">
+      <div class="section-head"><h2>05 · PLL：顶层排列与识别</h2><p>Full PLL 有 21 种情况；你的目标是看得快、起手角度好、公式稳，最后少一次停顿或补转。</p></div>
+      <div class="cards">
+        <article class="card">
+          <h3>2-look PLL、Full PLL 与 AUF</h3>
+          <p>AUF 是算法前后对顶层 U 面的校正。先把 2-look PLL 熟练，再按 case 分组学 Full PLL；练习时也要预测结尾是否需要 U、U'、U2。</p>
+          <div class="links"><a href="https://jperm.net/3x3/cfop/ll" target="_blank" rel="noreferrer">J Perm：PLL 与 AUF</a><a href="https://speedcubedb.com/a/3x3/PLL" target="_blank" rel="noreferrer">SpeedCubeDB：PLL 公式库</a><a href="https://www.cubealgo.app/pll-algorithms" target="_blank" rel="noreferrer">CubeAlgo：2-look / Full PLL</a></div>
+          <div class="video-list"><div class="video"><a href="https://www.youtube.com/watch?v=yZEt_mx7oUg" target="_blank" rel="noreferrer">Full PLL - My Algorithms + Finger Tricks</a><span class="meta">Dynamic Cubing · 2026-08-21 · 英语 · 21 种 PLL</span></div><div class="video"><a href="https://www.youtube.com/watch?v=OnUnRqAfDu4" target="_blank" rel="noreferrer">Reduced PLL: Learn it EASILY! | Rubik's Cube and CFOP Tutorial</a><span class="meta">WeCube · 2026-09-26 · 西班牙语 · 5 类简化 PLL 与识别</span></div></div>
+        </article>
+        <article class="card">
+          <h3>双面 PLL 识别</h3>
+          <p>只利用正面和右侧等可见信息判断 PLL，减少为了看背面而转体。可以按 headlights、block、颜色关系等特征练识别，再用训练器随机测。</p>
+          <div class="links"><a href="https://speedcubedb.com/t/pllrecog" target="_blank" rel="noreferrer">SpeedCubeDB：双面 PLL 识别练习器</a><a href="https://logiqx.github.io/cubing-algs/html/2spll.html" target="_blank" rel="noreferrer">Logiqx：双面 PLL 特征表</a><a href="https://easyrubic.com/en/blog/pll-recognition" target="_blank" rel="noreferrer">EasyRubic：双面识别图解</a></div>
+          <div class="empty" style="margin-top:11px">双面识别的专门视频：本次没有核实到 2025 年后发布的教学。可用上面的新 Full PLL 视频练公式与识别，再用训练器针对双面信息练。</div>
+        </article>
+        <article class="card">
+          <h3>COLL + EPLL</h3>
+          <p>边已定向时，用 COLL 同时定向并排列四个角，之后只剩 EPLL 或直接跳 PLL。它能改善部分 PLL，但不是每一 case 都比 OLL+PLL 快。</p>
+          <div class="links"><a href="https://cuboss.com/coll-algorithms/" target="_blank" rel="noreferrer">Cuboss：COLL 公式与学习建议</a><a href="https://cubeskills.com/tutorials" target="_blank" rel="noreferrer">CubeSkills：COLL 课程目录</a></div>
+          <div class="video-list"><div class="video"><a href="https://www.youtube.com/watch?v=Xc6rLLaORRE" target="_blank" rel="noreferrer">COLL [Complete Guide]: How to Use It in Practice</a><span class="meta">GACHI CUBE · 2026-07-10 · 日语 · COLL 实战用法</span></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="extensions">
+      <div class="section-head"><h2>06 · 更高阶的末层扩展</h2><p>这些路线公式量大，通常等 Full PLL / OLL 和 F2L 基本功稳定后再考虑。</p></div>
+      <div class="cards">
+        <article class="card">
+          <h3>ZBLL</h3>
+          <p>顶层棱已经定向时，一条算法完成最后一层的角朝向与排列。完整集合接近 500 个 case；先学小子集、练识别，别把“知道名称”当成必须马上全背。</p>
+          <div class="links"><a href="https://www.speedsolving.com/wiki/index.php/ZB_Method" target="_blank" rel="noreferrer">Speedsolving Wiki：ZB / ZBLL</a><a href="https://solvedalg.vercel.app/" target="_blank" rel="noreferrer">Solved：CFOP 高阶术语与练习</a></div>
+          <div class="video-list"><div class="video"><a href="https://www.youtube.com/watch?v=G5Bv4Y_TuU0" target="_blank" rel="noreferrer">Caiden Lee: Six Easy ZBLLs (3x3)</a><span class="meta">CubingGG · 2025-06-09 · 英语 · L 组 6 个易学案例</span></div><div class="video"><a href="https://www.youtube.com/watch?v=096aIgUNSv4" target="_blank" rel="noreferrer">Learn a ZBLL set in 2 minutes!</a><span class="meta">James Macdiarmid · 2026-05-01 · 英语 · 子集讲解，不是完整 ZBLL 课程</span></div></div>
+        </article>
+        <article class="card">
+          <h3>公式库与练习器</h3>
+          <p>选算法时对比手法、起手角度、转体需求和个人稳定度。不同人的最佳公式可能不同；先挑一条适合自己的，再通过 case drill 固定识别。</p>
+          <div class="links"><a href="https://jperm.net/3x3/cfop" target="_blank" rel="noreferrer">J Perm：CFOP 总目录</a><a href="https://speedcubedb.com/a/3x3/OLL" target="_blank" rel="noreferrer">SpeedCubeDB：OLL</a><a href="https://speedcubedb.com/a/3x3/PLL" target="_blank" rel="noreferrer">SpeedCubeDB：PLL</a><a href="https://cubeskills.com/tutorials" target="_blank" rel="noreferrer">CubeSkills：课程总目录</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="route-title">
+      <div class="section-head"><h2 id="route-title">给你的学习顺序</h2><p>按“减少停顿和换手”排序，先练能直接影响日常复原的内容。</p></div>
+      <div class="path">
+        <article class="path-card"><span>第 1 阶段</span><h3>后槽 + 少转体 F2L</h3><p>先看 back slot 和 rotationless 视频；每次慢转练习只盯下一组，不要求零转体。</p></article>
+        <article class="path-card"><span>第 2 阶段</span><h3>Keyhole + Lookahead</h3><p>学会识别空槽能帮你处理的局面，再用慢速连贯解法训练追踪。</p></article>
+        <article class="path-card"><span>第 3 阶段</span><h3>Cross+1 + PLL 识别</h3><p>检查时逐渐预判首组；最后层优先练公式顺手度、双面识别和 AUF。</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="foot"><div class="wrap">视频发布日期按检索时可见的 YouTube / 视频索引信息标注；页面只把能确认发表于 2025 年及以后的内容放进视频卡片。链接由各站点维护，内容或可访问性之后可能变化。</div></footer>
+</body>
+</html>
